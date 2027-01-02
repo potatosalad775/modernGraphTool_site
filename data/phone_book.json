@@ -1,100 +1,198 @@
 [
 	{
-		"name": "Demo",
+		"name": "Velmora",
 		"phones": [
+			"Lark",
+			"Lark Pro",
 			{
-				"name": ["Variations"],
-				"file": ["Combo Variant 1", "Combo Variant 2", "Combo Variant 3", "Combo Variant 4"],
-				"suffix": ["var1", "var2", "var3", "var4"],
+				"name": "Solstice",
+				"file": "Velmora Solstice",
 				"reviewScore": "4",
-				"description": "This is a description for the phone. It can be quite long and contain multiple sentences. A few inline HTML tags work here too — <b>bold</b>, <em>emphasis</em>, and links like <a href=\"https://www.youtube.com/\">this one</a>.",
-				"reviewLink": "https://www.youtube.com/",
-				"shopLink": "https://www.amazon.com/",
-				"links": [
-					{ "label": "Official Store", "url": "https://www.aliexpress.com/" },
-					{ "label": "Measurement Notes", "url": "https://www.head-fi.org/forums/" }
-				],
-				"price": "¥100"
+				"price": "$169",
+				"reviewLink": "https://example.com/reviews/velmora-solstice",
+				"shopLink": "https://example.com/shop/velmora-solstice"
 			},
 			{
-				"name": ["Variations 2"],
-				"file": [
-					"Combo Variant",
-					"Combo Variant (A)",
-					"Combo Variant (B)",
-					"Combo Variant (C)",
-					"Combo Variant (D)"
-				],
-				"prefix": "Combo Variant",
-				"reviewScore": "A+",
-				"reviewLink": "https://www.head-fi.org/forums/",
-				"shopLink": "https://www.aliexpress.com/",
-				"price": "$100"
-			},
-			{ "name": ["Multi Sample"], "file": ["Multi Sample"], "samples": 3 },
-			{
-				"name": ["Variation Single"],
-				"file": ["Combo Variant (A)"],
-				"suffix": ["(A)"],
-				"reviewScore": "A+",
-				"reviewLink": "https://www.head-fi.org/forums/",
-				"shopLink": "https://www.aliexpress.com/",
-				"price": "$100"
-			},
-			{
-				"name": ["HpTF Multi Pad"],
-				"file": ["HpTF Demo Front", "HpTF Demo Back"],
-				"suffix": ["S1", "S2"],
-				"hptfs": [
-					{
-						"suffix": "Leather Pad",
-						"files": ["HpTF Demo Center", "HpTF Demo Front", "HpTF Demo Back"],
-						"labels": ["Center", "Front", "Back"],
-						"description": "(Positional Variance)"
-					},
-					{
-						"suffix": "Suede Pad",
-						"files": ["HpTF Demo Up", "HpTF Demo Down", "HpTF Demo Center"],
-						"labels": ["Up", "Down", "Center"],
-						"description": "(Positional Variance)"
-					},
-					{
-						"suffix": "with Samples",
-						"files": [
-							"HpTF Demo Center",
-							"HpTF Demo Front",
-							"HpTF Demo Back",
-							"HpTF Demo Up",
-							"HpTF Demo Down"
-						],
-						"labels": ["Center", "Front", "Back", "Up", "Down"],
-						"description": "(Positional Variance)",
-						"fillOnly": false
-					}
-				]
-			},
-			{
-				"name": ["Sample Sets"],
-				"file": ["Combo Variant 1", "Multi Sample"],
-				"suffix": ["Stock", "Repeat Runs"],
+				"name": "Solstice II",
+				"file": "Velmora Solstice II 7k",
 				"variants": [
-					{ "suffix": "Stock", "file": "Combo Variant 1" },
 					{
-						"suffix": "Repeat Runs",
-						"file": "Multi Sample",
-						"description": "Same fit, reseated between runs",
-						"samples": 3
-					},
-					{
-						"suffix": "Pad Positions",
-						"description": "Pad shifted around the ear: center, front, back, up and down",
 						"samples": {
 							"files": [
-								"HpTF Demo Center",
-								"HpTF Demo Front",
-								"HpTF Demo Back",
-								"HpTF Demo Up",
-								"HpTF Demo Down"
+								"Velmora Solstice II 7k",
+								"Velmora Solstice II 7.5k",
+								"Velmora Solstice II 8k",
+								"Velmora Solstice II 8.5k",
+								"Velmora Solstice II 9k"
+							],
+							"labels": ["7kHz", "7.5kHz", "8kHz", "8.5kHz", "9kHz"],
+							"display": ["avg", "fill"]
+						}
+					}
+				],
+				"links": [
+					{
+						"label": "Shop (Global)",
+						"url": "https://example.com/shop/velmora-solstice-ii"
+					}
+				]
+			}
+		]
+	},
+	{
+		"name": "Quillon",
+		"suffix": "Audio",
+		"phones": [
+			{
+				"name": "QF5",
+				"file": [
+					"Quillon QF5 (Unit 1, Reference Filter)",
+					"Quillon QF5 (Unit 1, Bass Boost Filter)",
+					"Quillon QF5 (Unit 1, Mid High Filter)",
+					"Quillon QF5 (Unit 1, High Boost Filter)",
+					"Quillon QF5 (Unit 2, Reference Filter)"
+				],
+				"prefix": "Quillon QF5",
+				"description": "<a href=\"https://example.com/measurements/quillon-qf5-5128\">> B&K 5128 measurement of the same unit</a><br><a href=\"https://example.com/measurements/quillon-qf5-thd\">> THD and impedance measurements</a>"
+			},
+			{
+				"name": "x Studio Nine Fresco",
+				"file": [
+					"Quillon Fresco",
+					"Quillon Fresco (Wide Bore Tip)",
+					"Quillon Fresco (Narrow Bore Tip)"
+				],
+				"prefix": "Quillon Fresco",
+				"reviewScore": "A+",
+				"price": "$299",
+				"reviewLink": "https://example.com/reviews/quillon-fresco",
+				"shopLink": "https://example.com/shop/quillon-fresco"
+			}
+		]
+	},
+	{
+		"name": "Tessaly",
+		"phones": [
+			{
+				"name": ["T600"],
+				"file": "Tessaly T600 (Wide Tip) 7.5k",
+				"suffix": "Wide Tip",
+				"variants": [
+					{
+						"suffix": "Wide Tip",
+						"samples": {
+							"files": [
+								"Tessaly T600 (Wide Tip) 7.5k",
+								"Tessaly T600 (Wide Tip) 8k",
+								"Tessaly T600 (Wide Tip) 8.5k"
+							],
+							"labels": ["7.5kHz", "8kHz", "8.5kHz"],
+							"display": ["avg", "fill"]
+						}
+					},
+					{
+						"suffix": "Brown Tip",
+						"samples": {
+							"files": [
+								"Tessaly T600 (Brown Tip) 7.5k",
+								"Tessaly T600 (Brown Tip) 8k",
+								"Tessaly T600 (Brown Tip) 8.5k"
+							],
+							"labels": ["7.5kHz", "8kHz", "8.5kHz"],
+							"display": ["avg", "fill"]
+						}
+					},
+					{
+						"suffix": "Foam Tip",
+						"samples": {
+							"files": [
+								"Tessaly T600 (Foam Tip) 7k",
+								"Tessaly T600 (Foam Tip) 7.5k",
+								"Tessaly T600 (Foam Tip) 8k"
+							],
+							"labels": ["7kHz", "7.5kHz", "8kHz"],
+							"display": ["avg", "fill"]
+						}
+					}
+				],
+				"reviewLink": "https://example.com/reviews/tessaly-t600"
+			},
+			{
+				"name": "Nocturne",
+				"file": [
+					"Tessaly Nocturne (Black Tip, Shallow Fit)",
+					"Tessaly Nocturne (White Tip)",
+					"Tessaly Nocturne (Foam Tip)"
+				],
+				"suffix": ["Black Tip", "White Tip", "Foam Tip"],
+				"variants": [
+					{
+						"suffix": "Black Tip",
+						"samples": {
+							"files": [
+								"Tessaly Nocturne (Black Tip, Shallow Fit)",
+								"Tessaly Nocturne (Black Tip)",
+								"Tessaly Nocturne (Black Tip, Deep Fit)"
+							],
+							"labels": ["Shallow Fit", "Medium Fit", "Deep Fit"],
+							"display": ["avg", "fill"]
+						}
+					},
+					{
+						"suffix": "White Tip",
+						"file": "Tessaly Nocturne (White Tip)"
+					},
+					{
+						"suffix": "Foam Tip",
+						"file": "Tessaly Nocturne (Foam Tip)"
+					}
+				],
+				"links": [
+					{
+						"label": "Shop (Official)",
+						"url": "https://example.com/shop/tessaly-nocturne"
+					},
+					{
+						"label": "Shop (Global)",
+						"url": "https://example.com/global/tessaly-nocturne"
+					}
+				]
+			}
+		]
+	},
+	{
+		"name": "Ondine",
+		"phones": [
+			{
+				"name": "Cascade (Anniversary Edition)",
+				"file": [
+					"Ondine Cascade (Anniversary Edition) (Silicone Tip)",
+					"Ondine Cascade (Anniversary Edition) (Narrow Bore Tip)"
+				],
+				"suffix": ["(Silicone Tip)", "(Narrow Bore Tip)"],
+				"reviewLink": "https://example.com/reviews/ondine-cascade"
+			},
+			"Ripple"
+		]
+	},
+	{
+		"name": "Harrowgate",
+		"suffix": "(Headphones)",
+		"phones": [
+			{
+				"name": ["Fellside"],
+				"file": "Harrowgate Fellside (Leather Pad) Center",
+				"suffix": "(Leather Pad)",
+				"variants": [
+					{
+						"suffix": "(Leather Pad)",
+						"samples": {
+							"files": [
+								"Harrowgate Fellside (Leather Pad) Center",
+								"Harrowgate Fellside (Leather Pad) Front",
+								"Harrowgate Fellside (Leather Pad) Back",
+								"Harrowgate Fellside (Leather Pad) Up",
+								"Harrowgate Fellside (Leather Pad) Down"
 							],
 							"labels": ["Center", "Front", "Back", "Up", "Down"],
 							"display": ["avg", "fill"],
@@ -102,96 +200,78 @@
 						}
 					},
 					{
-						"suffix": "Pad Positions (Curves)",
+						"suffix": "(Velour Pad)",
 						"samples": {
-							"files": ["HpTF Demo Center", "HpTF Demo Front", "HpTF Demo Back"],
-							"labels": ["Center", "Front", "Back"],
-							"display": ["fill", "curves"]
-						}
-					}
-				]
-			},
-			{
-				"name": ["Dual Hosted"],
-				"file": ["Combo Variant 1", "Combo Variant 2", "Multi Sample"],
-				"suffix": ["Foam Tip", "Silicone Tip", "Repeat Runs"],
-				"variants": [
-					{ "suffix": "Repeat Runs", "file": "Multi Sample", "samples": 3 },
-					{
-						"suffix": "Pad Positions",
-						"samples": {
-							"files": ["HpTF Demo Center", "HpTF Demo Front", "HpTF Demo Back"],
-							"labels": ["Center", "Front", "Back"],
+							"files": [
+								"Harrowgate Fellside (Velour Pad) Center",
+								"Harrowgate Fellside (Velour Pad) Front",
+								"Harrowgate Fellside (Velour Pad) Back",
+								"Harrowgate Fellside (Velour Pad) Up",
+								"Harrowgate Fellside (Velour Pad) Down"
+							],
+							"labels": ["Center", "Front", "Back", "Up", "Down"],
 							"display": ["avg", "fill"],
 							"description": "(Positional Variance)"
 						}
 					}
 				],
-				"description": "Both schemas on one entry. CrinGraph reads the three <code>file</code> variants; modernGraphTool composes them with <code>variants</code> — <b>Repeat Runs</b> gains its 3 runs in place, <b>Pad Positions</b> is appended as a fourth.",
-				"price": "$100"
+				"reviewLink": "https://example.com/reviews/harrowgate-fellside",
+				"shopLink": "https://example.com/shop/harrowgate-fellside"
+			},
+			{
+				"name": ["Moorland Wireless"],
+				"file": [
+					"Harrowgate Moorland Wireless (EQ Default)",
+					"Harrowgate Moorland Wireless (EQ Bass Boost)",
+					"Harrowgate Moorland Wireless (EQ Treble Boost)"
+				],
+				"suffix": ["(EQ Default)", "(EQ Bass Boost)", "(EQ Treble Boost)"],
+				"samples": 3,
+				"description": "Each EQ preset is measured three times, with the headphone reseated between runs.<br><a href=\"https://example.com/measurements/harrowgate-moorland-thd\">> THD and impedance measurements</a>",
+				"reviewLink": "https://example.com/reviews/harrowgate-moorland-wireless"
 			}
 		]
 	},
 	{
-		"name": "QBK",
-		"phones": ["FQQ", "Q53", "KT", "B27", "BKF", "H2", "HH", "E05", "QK9"]
-	},
-	{
-		"name": "ZKZ",
-		"suffix": "Sound",
+		"name": "Brindle",
+		"suffix": "(Earbuds)",
 		"phones": [
-			"H4",
-			"HHH",
-			"KTK",
-			{ "name": "E10 Universal", "file": "E10" },
-			"EFZ9",
-			{ "name": "THT02 Extreme", "file": "THT02" },
-			"ZK",
-			"E40"
-		]
-	},
-	{
-		"name": "RBG",
-		"suffix": "(Not an acronym)",
-		"phones": ["B9", "BE0"]
-	},
-	{
-		"name": "KQQ",
-		"phones": ["QE", "K", "H", "QH19", { "name": "T4 Reference", "file": "T4" }]
-	},
-	{
-		"name": "KRKG",
-		"suffix": "Ears",
-		"phones": ["E5", "KK16", { "name": "RG Pro Edition", "file": "RG" }, "T0", "KH", "K5"]
-	},
-	{
-		"name": "CQ",
-		"phones": [
-			"TC4",
-			"Q2",
-			{ "name": "CE Reference", "file": "CE" },
-			{ "name": "E04 Enhanced Bass", "file": "E04" },
-			"T",
-			{ "name": "TE66 Deluxe", "file": "TE66" },
-			"QHC"
-		]
-	},
-	{
-		"name": "GG",
-		"suffix": "Hi-fi",
-		"phones": ["T92", { "name": "H0 Pro", "file": "H0" }, "TG", "GGE", "HG7"]
-	},
-	{
-		"name": "GZR",
-		"phones": [
-			{ "name": "GRR Light", "file": "GRR" },
-			"F0",
-			"HR",
-			"HRH",
-			{ "name": "HTH Performance", "file": "HTH" },
-			"Z",
-			"HTH67",
-			"HT5"
+			{
+				"name": ["B1"],
+				"file": "Brindle B1 (with Foam) 1",
+				"suffix": "(with Foam)",
+				"variants": [
+					{
+						"suffix": "(with Foam)",
+						"samples": {
+							"files": [
+								"Brindle B1 (with Foam) 1",
+								"Brindle B1 (with Foam) 2",
+								"Brindle B1 (with Foam) 3",
+								"Brindle B1 (with Foam) 4",
+								"Brindle B1 (with Foam) 5"
+							],
+							"display": ["avg", "fill"],
+							"description": "(Positional Variance)"
+						}
+					},
+					{
+						"suffix": "(without Foam)",
+						"samples": {
+							"files": [
+								"Brindle B1 (without Foam) 1",
+								"Brindle B1 (without Foam) 2",
+								"Brindle B1 (without Foam) 3",
+								"Brindle B1 (without Foam) 4",
+								"Brindle B1 (without Foam) 5"
+							],
+							"display": ["avg", "fill"],
+							"description": "(Positional Variance)"
+						}
+					}
+				],
+				"shopLink": "https://example.com/shop/brindle-b1"
+			}
 		]
 	}
 ]

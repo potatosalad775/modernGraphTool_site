@@ -14,13 +14,13 @@
 const CONFIG = {
 	// Phone & Targets to display on initial load.
 	// Note that this will be overridden by URL if it's present.
-	INITIAL_PHONES: ['Demo Variations var2'],
+	INITIAL_PHONES: ['Tessaly T600'],
 	INITIAL_TARGETS: ['KEMAR DF (KB006x)'],
 	INITIAL_PANEL: 'graph', // (phone, graph, misc)
 
 	// Default Normalization Type and Value.
 	NORMALIZATION: {
-		TYPE: 'Hz', // ("Hz" or "Avg" - 300~3000Hz Midrange Average Normalization)
+		TYPE: 'Avg', // ("Hz" or "Avg" - 300~3000Hz Midrange Average Normalization)
 		HZ_VALUE: 500 // This will be ignored if NORMALIZATION.TYPE is "Avg"
 	},
 
@@ -61,22 +61,54 @@ const CONFIG = {
 		PHONE_BOOK: './data/phone_book.json' // Changing this value is HIGHLY NOT RECOMMENDED, since it WOULD break squig.link integrations.
 	},
 
-	// Target list, grouped by type. Supports i18n — see docs → TARGET_MANIFEST.
-	TARGET_MANIFEST: [
-		{ type: 'Harman', files: ['Harman IE 2019v2', 'Harman IE 2017v2'] },
-		{ type: 'Neutral', files: ['KEMAR DF (KB006x)', 'ISO 11904-2 DF', 'IEF Neutral 2023'] },
-		{ type: 'Reviewer', files: ['Banbeucmas', 'HBB', 'Precogvision', 'Super 22 Adjusted'] },
-		{ type: 'Preference', files: ['AutoEQ', 'Rtings', 'Sonarworks'] },
-		{ type: 'Δ', files: ['Universal ∆'] }
-	],
+	// Target list, grouped by type. A plain array works too; the { default, i18n }
+	// form translates the group names — see docs → TARGET_MANIFEST.
+	TARGET_MANIFEST: {
+		default: [
+			{
+				type: 'Δ',
+				files: [
+					'Δ JM-1 DF',
+					'∆ Headphones.com IEM DF',
+					'Δ Harman MoA 2025 Average',
+					'Δ 5128 DF',
+					'Δ ISO 11904-1 DF',
+					'IEF Comp'
+				]
+			},
+			{
+				type: 'Neutral',
+				files: [
+					'ISO 11904-1 DF',
+					'ISO 11904-2 DF',
+					'IEF Neutral 2023',
+					'KEMAR DF (KB50xx)',
+					'KEMAR DF (KB006x)'
+				]
+			},
+			{ type: 'Harman', files: ['Harman IE 2019v2', 'Harman IE 2017v2'] },
+			{ type: 'Reviewer', files: ['Banbeucmas', 'HBB', 'Precogvision', 'Super 22 Adjusted'] }
+		],
+		i18n: {
+			ko: [{ type: 'Δ' }, { type: '뉴트럴' }, { type: '하만' }, { type: '리뷰어' }]
+		}
+	},
 
 	// Per-target Tilt / Bass / Treble / Ear sliders. Those four filters and the
 	// Harman 2013/2015/2018 presets are built in; list which targets get the
 	// sliders, and optionally the adjustment each starts at.
 	// → docs: TARGET_CUSTOMIZER
 	TARGET_CUSTOMIZER: {
-		CUSTOMIZABLE_TARGETS: ['KEMAR DF (KB006x) Target', 'ISO 11904-2 DF'],
-		// FILTER_PRESET replaces the built-in Harman 2013/2015/2018 presets.
+		CUSTOMIZABLE_TARGETS: [
+			'Δ JM-1 DF',
+			'∆ Headphones.com IEM DF',
+			'Δ 5128 DF',
+			'Δ ISO 11904-1 DF',
+			'KEMAR DF (KB50xx)',
+			'KEMAR DF (KB006x)',
+			'ISO 11904-2 DF',
+			'ISO 11904-1 DF'
+		],
 		// FILTERS replaces the built-in filter list — it does not extend it, so
 		// keep the ones you want. These are the four defaults plus the Harman 2025
 		// MoA set. A filter may narrow its slider with min / max / step (default
@@ -111,8 +143,44 @@ const CONFIG = {
 				description: 'Based on Harman 2025 MoA Research.'
 			}
 		],
+		// FILTER_PRESET replaces the built-in Harman 2013/2015/2018 presets, so
+		// they are repeated here ahead of the Harman 2025 MoA ones.
+		FILTER_PRESET: [
+			{ name: 'Harman 2013', filter: { bass: 6.6, treble: -1.4 } },
+			{ name: 'Harman 2015', filter: { bass: 6.6, treble: -3, ear: -1.8 } },
+			{ name: 'Harman 2018', filter: { bass: 4.8, treble: -4.4 } },
+			{
+				name: 'Harman IE MoA 2025 Average',
+				filter: {
+					harman_moa_2025_bass: 5.5,
+					harman_moa_2025_treble: -1.8,
+					harman_moa_2025_ear: 0.1
+				}
+			},
+			{
+				name: 'Harman IE MoA 2025 C1',
+				filter: {
+					harman_moa_2025_bass: 4.2,
+					harman_moa_2025_treble: -3.4,
+					harman_moa_2025_ear: 0.2
+				}
+			},
+			{
+				name: 'Harman IE MoA 2025 C3',
+				filter: {
+					harman_moa_2025_bass: 8.6,
+					harman_moa_2025_treble: 2,
+					harman_moa_2025_ear: -0.2
+				}
+			}
+		],
 		INITIAL_TARGET_FILTERS: [
+			{ name: 'Δ JM-1 DF', filter: { tilt: -0.8, bass: 6 } },
+			{ name: 'Δ 5128 DF', filter: { tilt: -0.8, bass: 6 } },
+			{ name: 'Δ ISO 11904-1 DF', filter: { tilt: -0.8, bass: 6 } },
+			{ name: 'KEMAR DF (KB50xx)', filter: { tilt: -0.8, bass: 6 } },
 			{ name: 'KEMAR DF (KB006x)', filter: { tilt: -0.8, bass: 6 } },
+			{ name: 'ISO 11904-1 DF', filter: { tilt: -0.8, bass: 6 } },
 			{ name: 'ISO 11904-2 DF', filter: { tilt: -0.8, bass: 6 } }
 		]
 	},
@@ -125,8 +193,14 @@ const CONFIG = {
 	PREFERENCE_BOUND: {
 		ENABLE_BOUND_ON_INITIAL_LOAD: false, // Select the first bound on page load
 		BOUND_LIST: [
+			{ target: 'Δ JM-1 DF' },
+			{ target: '∆ Headphones.com IEM DF' },
+			{ target: 'Δ 5128 DF' },
+			{ target: 'Δ ISO 11904-1 DF' },
+			{ target: 'KEMAR DF (KB50xx)' },
 			{ target: 'KEMAR DF (KB006x)' },
-			{ target: 'ISO 11904-2 DF', upper: 'Bounds U.txt', lower: 'Bounds D.txt' }
+			{ target: 'ISO 11904-2 DF', upper: 'Bounds U.txt', lower: 'Bounds D.txt' },
+			{ target: 'ISO 11904-1 DF' }
 		],
 		COLOR_FILL: 'rgba(180,180,180,0.2)',
 		COLOR_BORDER: 'rgba(120,120,120,0.5)'
@@ -156,10 +230,20 @@ const CONFIG = {
 			TYPE: 'HTML',
 			CONTENT: '<span>modernGraphTool</span>'
 		},
-		LINK_LIST: [
-			{ TITLE: 'Github', URL: 'https://www.github.com' },
-			{ TITLE: 'Docs', URL: 'https://potatosalad775.github.io/modernGraphTool/docs' }
-		]
+		LINK_LIST: {
+			default: [
+				{ TITLE: 'Reviews', URL: 'https://example.com/reviews' },
+				{ TITLE: 'GitHub', URL: 'https://github.com/potatosalad775/modernGraphTool' },
+				{ TITLE: 'Docs', URL: 'https://potatosalad775.github.io/modernGraphTool/docs' }
+			],
+			i18n: {
+				ko: [
+					{ TITLE: '리뷰', URL: 'https://example.com/ko/reviews' },
+					{ TITLE: 'GitHub', URL: 'https://github.com/potatosalad775/modernGraphTool' },
+					{ TITLE: '문서', URL: 'https://potatosalad775.github.io/modernGraphTool/docs/ko' }
+				]
+			}
+		}
 	},
 
 	// URL Settings
@@ -351,12 +435,42 @@ const CONFIG = {
 	// 'TEXT', 'HTML' and 'IMAGE' types are supported, and it accepts i18n.
 	// Kept last on purpose: it closes the object, so every stub above can be
 	// uncommented as-is without leaving a trailing comma dangling.
-	DESCRIPTION: [
-		{
-			TYPE: 'HTML',
-			CONTENT: '<p>Every measurements are done by using IEC 60318-4 (711) Ear Simulator.</p>'
+	DESCRIPTION: {
+		default: [
+			{
+				TYPE: 'TEXT',
+				CONTENT: 'Every measurement is taken with an IEC 60318-4 (711) ear simulator.'
+			},
+			{
+				TYPE: 'TEXT',
+				CONTENT:
+					'Unless stated otherwise, in-ear monitors are measured with their stock eartips and cable.'
+			},
+			{
+				TYPE: 'TEXT',
+				CONTENT:
+					'Headphones and earbuds are reseated between runs; the curve shown is the average, with the spread shaded.'
+			}
+		],
+		i18n: {
+			ko: [
+				{
+					TYPE: 'TEXT',
+					CONTENT: '모든 데이터는 IEC 60318-4 (711) 이어 시뮬레이터를 활용해 측정되었습니다.'
+				},
+				{
+					TYPE: 'TEXT',
+					CONTENT:
+						'명시적으로 언급되어 있지 않는 한, 이어폰은 기본 이어팁 및 기본 케이블을 장착한 상태에서 측정되었습니다.'
+				},
+				{
+					TYPE: 'TEXT',
+					CONTENT:
+						'헤드폰과 이어버드는 매번 다시 착용하여 측정했으며, 그래프에는 평균값과 함께 편차 범위가 표시됩니다.'
+				}
+			]
 		}
-	]
+	}
 };
 
 window.GRAPHTOOL_CONFIG = CONFIG;
